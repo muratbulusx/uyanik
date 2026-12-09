@@ -2,6 +2,25 @@ import type { Lang } from "./rules";
 
 export const STRINGS = {
   en: {
+    brandTagline: "Scam message checker",
+    languageLabel: "Language",
+    eyebrow: "Free · No sign-up · Turkish and English",
+    messageLabel: "Message",
+    messageHint: "SMS, e-mail or WhatsApp. Up to 3000 characters.",
+    shortcutHint: "Ctrl + Enter to check",
+    trust: ["Nothing is stored", "Links are never opened", "Open source"],
+    resultLabel: "Result",
+    severity: { high: "Strong sign", medium: "Moderate sign", low: "Weak sign" },
+    noFlags: "No warning signs matched this message.",
+    loadingTitle: "Reading the message",
+    loadingBody: "Looking for links, urgent wording, code or payment requests.",
+    howTitle: "How it works",
+    how: [
+      { title: "Paste", body: "Copy the message from your phone or inbox and paste it into the box." },
+      { title: "Check", body: "Uyanık looks for the patterns scammers rely on: fake links, pressure, code and money requests." },
+      { title: "Act", body: "You get a clear risk level, the exact words that raised it and what to do next." },
+    ],
+    sourceLink: "Source code",
     tagline: "Got a strange message? Paste it here.",
     intro:
       "Uyanık checks SMS, e-mail and WhatsApp messages for scam signs and explains them in plain words, with clear next steps.",
@@ -54,11 +73,31 @@ export const STRINGS = {
       empty: "Paste a message first.",
       too_long: "That message is too long (max 3000 characters).",
       rate_limited: "Too many checks in a short time. Please wait a minute.",
+      bad_request: "The request could not be read. Please try again.",
       generic: "Something went wrong. Please try again.",
     } as Record<string, string>,
-    footer: "Built for SafeSpace Hacks 2026. Open source.",
+    footer: "Built for SafeSpace Hacks 2026.",
   },
   tr: {
+    brandTagline: "Dolandırıcılık mesajı kontrolü",
+    languageLabel: "Dil",
+    eyebrow: "Ücretsiz · Üyelik yok · Türkçe ve İngilizce",
+    messageLabel: "Mesaj",
+    messageHint: "SMS, e-posta ya da WhatsApp. En fazla 3000 karakter.",
+    shortcutHint: "Kontrol için Ctrl + Enter",
+    trust: ["Hiçbir şey kaydedilmez", "Linkler asla açılmaz", "Açık kaynak"],
+    resultLabel: "Sonuç",
+    severity: { high: "Güçlü işaret", medium: "Orta işaret", low: "Zayıf işaret" },
+    noFlags: "Bu mesajda bir uyarı işaretine rastlanmadı.",
+    loadingTitle: "Mesaj okunuyor",
+    loadingBody: "Linklere, acele ettiren ifadelere, kod ve para isteklerine bakılıyor.",
+    howTitle: "Nasıl çalışır?",
+    how: [
+      { title: "Yapıştır", body: "Mesajı telefonundan ya da gelen kutundan kopyala, kutuya yapıştır." },
+      { title: "Kontrol et", body: "Uyanık dolandırıcıların sık kullandığı kalıplara bakar: sahte linkler, baskı, kod ve para istekleri." },
+      { title: "Harekete geç", body: "Net bir risk seviyesi, bunu tetikleyen kelimeler ve sıradaki adımlar karşına çıkar." },
+    ],
+    sourceLink: "Kaynak kod",
     tagline: "Garip bir mesaj mı geldi? Buraya yapıştır.",
     intro:
       "Uyanık; SMS, e-posta ve WhatsApp mesajlarındaki dolandırıcılık işaretlerini bulur, sade bir dille anlatır ve ne yapman gerektiğini söyler.",
@@ -111,9 +150,10 @@ export const STRINGS = {
       empty: "Önce bir mesaj yapıştır.",
       too_long: "Mesaj çok uzun (en fazla 3000 karakter).",
       rate_limited: "Kısa sürede çok fazla kontrol yapıldı. Bir dakika bekle.",
+      bad_request: "İstek okunamadı. Tekrar dene.",
       generic: "Bir şeyler ters gitti. Tekrar dene.",
     } as Record<string, string>,
-    footer: "SafeSpace Hacks 2026 için yapıldı. Açık kaynak.",
+    footer: "SafeSpace Hacks 2026 için yapıldı.",
   },
 } satisfies Record<Lang, unknown>;
 
@@ -125,3 +165,5 @@ export const EXAMPLES: string[] = [
   "Congratulations! You've won a $1,000 gift card in our monthly draw. Claim it within 24 hours: bit.ly/claim-prize-now",
   "Merhaba, yarınki proje toplantısı 14:00'te kütüphanede. Notları getirmeyi unutma, görüşürüz!",
 ];
+
+export type Strings = (typeof STRINGS)[Lang];
