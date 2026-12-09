@@ -183,7 +183,9 @@ export default function Home() {
                   <p className="mt-1 text-base">{result.ai.summary}</p>
                 </div>
               )}
-              {!result.ai && <p className="mt-4 text-sm opacity-80">{t.aiOff}</p>}
+              {!result.ai && (
+                <p className="mt-4 text-sm opacity-80">{result.aiError === "ai_off" ? t.ruleOnly : t.aiOff}</p>
+              )}
             </div>
 
             {(result.ai?.red_flags.length || result.flags.length) > 0 && (
@@ -203,7 +205,7 @@ export default function Home() {
                     : result.flags.map((f) => (
                         <li key={f.id} className="rounded-xl bg-slate-50 p-3">
                           <p className="flex items-center gap-2 font-semibold">
-                            <span className={`h-2.5 w-2.5 rounded-full ${f.severity === "high" ? "bg-red-600" : "bg-amber-500"}`} />
+                            <span className={`h-2.5 w-2.5 rounded-full ${f.severity === "high" ? "bg-red-600" : f.severity === "medium" ? "bg-amber-500" : "bg-slate-400"}`} />
                             {f.title}
                           </p>
                           <p className="mt-1 text-slate-700">{f.explanation}</p>

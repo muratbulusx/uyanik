@@ -46,6 +46,7 @@ export const STRINGS = {
       EMAIL: "e-mail", IBAN: "IBAN", CARD: "card no.", ID: "ID no.", PHONE: "phone", LINK_PARAMS: "link details",
     } as Record<string, string>,
     aiOff: "AI explanation is not available right now, so this result comes from Uyanık's built-in rule checker.",
+    ruleOnly: "Checked by Uyanık's built-in rule engine: transparent, offline-style checks with no data sent to any AI service.",
     limitTitle: "What Uyanık can't do",
     limits:
       "Uyanık is a helper, not a guarantee. New scams can look clean, and real messages can look suspicious. It does not visit links or verify senders. When money or accounts are involved, always confirm through an official channel. In an emergency, call 112.",
@@ -102,6 +103,7 @@ export const STRINGS = {
       EMAIL: "e-posta", IBAN: "IBAN", CARD: "kart no", ID: "kimlik no", PHONE: "telefon", LINK_PARAMS: "link ayrıntısı",
     } as Record<string, string>,
     aiOff: "Yapay zeka açıklaması şu an kullanılamıyor; bu sonuç Uyanık'ın yerleşik kural denetiminden geliyor.",
+    ruleOnly: "Uyanık'ın yerleşik kural motoruyla kontrol edildi: şeffaf kurallar, hiçbir veri bir yapay zeka servisine gönderilmedi.",
     limitTitle: "Uyanık neyi yapamaz?",
     limits:
       "Uyanık bir yardımcıdır, garanti vermez. Yeni dolandırıcılıklar temiz görünebilir, gerçek mesajlar da şüpheli görünebilir. Linkleri ziyaret etmez, göndereni doğrulamaz. İşin içinde para ya da hesap varsa her zaman resmi kanaldan doğrula. Acil durumda 112'yi ara.",

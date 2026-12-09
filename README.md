@@ -5,13 +5,13 @@
 Built for **SafeSpace Hacks 2026**.
 
 ## Why
-In Turkey, fake delivery SMS ("your package is waiting, pay the fee"), fake bank or e-Devlet messages, "Mom, this is my new number, I need money" messages and fake investment offers reach people every day. Many of them target older adults and students. Most people only need someone calm to say *"this looks like a scam, here is why, here is what to do"*. Uyanık is that someone.
+In Turkey, fake delivery SMS ("your package is waiting, pay the fee"), fake bank or e-Devlet messages, "Mom, this is my new number, I need money" messages and fake investment offers reach people every day. Many of them target older adults and students; our own families and friends forward them to us asking "is this real?". Most people only need someone calm to say *"this looks like a scam, here is why, here is what to do"*. Uyanık is that someone.
 
 ## How it works
 1. **Rule checker (no AI needed).** A built-in checker looks for known scam patterns in Turkish and English: requests for codes or passwords, urgency, threats, payment requests, prizes, "new number" family scams, investment promises, short links and look-alike links (for example a `ptt-kargo-takip.xyz` address that uses a real brand name). It works even if the AI service is down.
 2. **Privacy masking.** Before anything reaches the AI, phone numbers, IBANs, card numbers, e-mail addresses, Turkish ID numbers and link query strings are replaced with tags like `[PHONE]` and `[IBAN]`.
-3. **AI explanation.** Claude (Anthropic API) reads the masked message plus the rule findings and returns a structured answer: a verdict, a short summary, quoted warning signs and practical safe steps, in the user's language.
-4. **Safe result.** The final risk level never goes below what the rules found, so an AI mistake cannot turn a clear red flag into "safe".
+3. **Optional AI explanation.** When an `ANTHROPIC_API_KEY` is set, Claude (Anthropic API) reads the masked message plus the rule findings and returns a structured answer: a verdict, a short summary, quoted warning signs and practical safe steps, in the user's language.
+4. **Safe result.** Without a key, the app runs fully on the rule engine and says so on screen.  The final risk level never goes below what the rules found, so an AI mistake cannot turn a clear red flag into "safe".
 
 ## Responsible design
 - Nothing is stored. There is no database and no account.
@@ -38,8 +38,8 @@ npm run dev                  # http://localhost:3000
 Without `ANTHROPIC_API_KEY` the app still works with the rule checker only.
 
 ## Credits
-- Built during SafeSpace Hacks 2026 by Murat Buluş.
-- AI-assisted development: Claude Code helped write and review the code.
+- Built during SafeSpace Hacks 2026 by our team: Murat Buluş, Kadir Kurtuluş and ahmetinho61.
+- AI-assisted development: we used Claude Code to help write and review the code.
 - AI in the product: Claude by Anthropic.
 - Open-source libraries: Next.js, React, Tailwind CSS, Zod, Anthropic SDK.
 

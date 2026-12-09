@@ -52,7 +52,7 @@ const RULES: Rule[] = [
       tr: "Bankalar, e-Devlet ve kargo firmaları mesajla şifre, SMS kodu ya da kart güvenlik kodu istemez.",
     },
     patterns: [
-      /\b(sifre|parola|dogrulama kod|onay kod|sms kod|tek kullanimlik|guvenlik kod|cvv|cvc|kart numara|son kullanma tarihi)\w*/g,
+      /\b(sifre|parola|dogrulama kod|onay kod|sms kod|gelen kod|haneli kod|tek kullanimlik|guvenlik kod|cvv|cvc|kart numara|son kullanma tarihi)\w*/g,
       /\b(password|passcode|verification code|one[- ]time (pass)?code|otp|security code|pin code|card number)\b/g,
     ],
   },
@@ -136,7 +136,9 @@ const RULES: Rule[] = [
   },
   {
     id: "impersonation",
-    severity: "medium",
+    // Low on its own: real companies also use their own names. It raises the risk
+    // only together with other signs.
+    severity: "low",
     title: { en: "Claims to be an official or known company", tr: "Resmi kurum veya bilinen bir firma gibi davranıyor" },
     explanation: {
       en: "Scammers pretend to be e-Devlet, the police, tax office, banks, mobile operators or delivery companies. Check through the official app or website instead.",
@@ -237,8 +239,21 @@ export function runRules(text: string, lang: Lang): RuleFlag[] {
   }
   const link = linkFlags(folded, text, lang);
   if (link) flags.unshift(link);
+
+  // A real one-time-code SMS ("Your code is 482913. Don't share it with anyone.")
+  // mentions a code and secrecy too. If the message contains a code, warns not to
+  // share it, asks for nothing back and has no risky link, it is a code notice.
+  const hasCode = /\b\d{4,8}\b/.test(folded);
+  const warnsNotToShare =
+    /(kimseyle paylasma|kimseye (verme|soyleme)|paylasmayin|do not share|don'?t share|never share)/.test(folded);
+  const asksForSomething =
+    /\b(ilet\w*|gonder(in|iniz|)\b|yaz(in|iniz)\b|bildir(in|iniz)\b|send|forward|reply with|give (us|me)|tell us)/.test(folded);
+  const isCodeNotice = hasCode && warnsNotToShare && !asksForSomething && !link &&
+    !flags.some((f) => ["shortener", "payment", "threat", "investment", "prize", "new_number"].includes(f.id));
+  const result = isCodeNotice ? flags.filter((f) => f.id !== "credentials" && f.id !== "secrecy") : flags;
+
   const order: Record<Severity, number> = { high: 0, medium: 1, low: 2 };
-  return flags.sort((a, b) => order[a.severity] - order[b.severity]);
+  return result.sort((a, b) => order[a.severity] - order[b.severity]);
 }
 
 export function riskFromFlags(flags: RuleFlag[]): RiskLevel {
