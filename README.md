@@ -11,7 +11,7 @@ In Turkey, fake delivery SMS ("your package is waiting, pay the fee"), fake bank
 1. **Rule checker (no AI needed).** A built-in checker looks for known scam patterns in Turkish and English: requests for codes or passwords, urgency, threats, payment requests, prizes, "new number" family scams, investment promises, short links and look-alike links (for example a `ptt-kargo-takip.xyz` address that uses a real brand name). It works even if the AI service is down.
 2. **Privacy masking.** Before anything reaches the AI, phone numbers, IBANs, card numbers, e-mail addresses, Turkish ID numbers and link query strings are replaced with tags like `[PHONE]` and `[IBAN]`.
 3. **Optional AI explanation.** When an `ANTHROPIC_API_KEY` is set, Claude (Anthropic API) reads the masked message plus the rule findings and returns a structured answer: a verdict, a short summary, quoted warning signs and practical safe steps, in the user's language.
-4. **Safe result.** Without a key, the app runs fully on the rule engine and says so on screen.  The final risk level never goes below what the rules found, so an AI mistake cannot turn a clear red flag into "safe".
+4. **Safe result.** Without a key, the app runs fully on the rule engine and says so on screen. The final risk level never goes below what the rules found, so an AI mistake cannot turn a clear red flag into "safe".
 
 ## Responsible design
 - Nothing is stored. There is no database and no account.

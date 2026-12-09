@@ -13,11 +13,32 @@ interface ApiResult {
   masked: Record<string, number>;
 }
 
-const RISK_STYLE: Record<RiskLevel, { box: string; dot: string; icon: string }> = {
-  high: { box: "bg-red-50 border-red-300 text-red-950", dot: "bg-red-600", icon: "⛔" },
-  medium: { box: "bg-amber-50 border-amber-300 text-amber-950", dot: "bg-amber-500", icon: "⚠️" },
-  low: { box: "bg-emerald-50 border-emerald-300 text-emerald-950", dot: "bg-emerald-600", icon: "✅" },
+const RISK_STYLE: Record<RiskLevel, { box: string; badge: string }> = {
+  high: { box: "bg-red-50 border-red-300 text-red-950", badge: "bg-red-600" },
+  medium: { box: "bg-amber-50 border-amber-300 text-amber-950", badge: "bg-amber-500" },
+  low: { box: "bg-emerald-50 border-emerald-300 text-emerald-950", badge: "bg-emerald-600" },
 };
+
+function RiskIcon({ risk }: { risk: RiskLevel }) {
+  return (
+    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white ${RISK_STYLE[risk].badge}`} aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+        {risk === "low" ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : risk === "medium" ? <><path d="M12 7v6" /><path d="M12 17h.01" /></> : <><path d="M7 7l10 10" /><path d="M17 7L7 17" /></>}
+      </svg>
+    </span>
+  );
+}
+
+function LogoMark() {
+  return (
+    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" />
+        <circle cx="12" cy="12" r="2.8" fill="currentColor" />
+      </svg>
+    </span>
+  );
+}
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
@@ -78,9 +99,7 @@ export default function Home() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-4">
           <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-lg text-white" aria-hidden>
-              👁️
-            </span>
+            <LogoMark />
             <span className="text-xl font-bold tracking-tight">Uyanık</span>
           </div>
           <div className="flex rounded-full border border-slate-200 p-1 text-sm" role="group" aria-label="Language">
@@ -169,9 +188,7 @@ export default function Home() {
           <section className="mt-6 space-y-4" aria-live="polite">
             <div className={`rounded-2xl border-2 p-5 ${RISK_STYLE[result.risk].box}`}>
               <div className="flex items-center gap-3">
-                <span className="text-3xl" aria-hidden>
-                  {RISK_STYLE[result.risk].icon}
-                </span>
+                <RiskIcon risk={result.risk} />
                 <div>
                   <p className="text-2xl font-bold">{t.risk[result.risk]}</p>
                   <p className="mt-1">{t.riskHint[result.risk]}</p>
@@ -232,7 +249,7 @@ export default function Home() {
               </ol>
               {maskedEntries.length > 0 && (
                 <p className="mt-4 text-sm text-slate-500">
-                  🔒 {t.maskedNote} {maskedEntries.map(([k, n]) => `${t.maskLabels[k] ?? k} ×${n}`).join(", ")}
+                  {t.maskedNote} {maskedEntries.map(([k, n]) => `${t.maskLabels[k] ?? k} ×${n}`).join(", ")}
                 </p>
               )}
             </div>
@@ -241,7 +258,7 @@ export default function Home() {
 
         <section className="mt-8 grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="font-bold">🔒 {t.privacyTitle}</h2>
+            <h2 className="font-bold">{t.privacyTitle}</h2>
             <ul className="mt-2 space-y-1 text-sm text-slate-600">
               {t.privacy.map((p) => (
                 <li key={p}>• {p}</li>
@@ -249,7 +266,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h2 className="font-bold">ℹ️ {t.limitTitle}</h2>
+            <h2 className="font-bold">{t.limitTitle}</h2>
             <p className="mt-2 text-sm text-slate-600">{t.limits}</p>
           </div>
         </section>
